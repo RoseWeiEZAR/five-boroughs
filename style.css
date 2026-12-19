@@ -91,3 +91,31 @@ dialog.clue-note{border:0;rotate:-1.5deg;padding:44px 30px 32px 46px;background:
 .clue-note h1{font-size:30px;line-height:1.1;overflow-wrap:anywhere}
 .clue-note strong{display:block;width:fit-content;font:700 42px/1.25 'Segoe Print','Bradley Hand',cursive;color:#233c69;border-bottom:2px solid;rotate:-3deg;overflow-wrap:anywhere;max-width:100%}
 .clue-note footer{margin-top:28px;line-height:1.5}
+
+/* Accordion leaflet on the front of the desk */
+#leaflet{position:fixed;inset:0;background:rgb(17 14 10 / calc(.62 * var(--dim,1)));--fold:min(23.5vw,410px)}
+#leaflet.open{backdrop-filter:blur(4px)}
+.reading{position:absolute;inset:0;display:flex;padding:76px 3vw 28px;overflow:hidden;perspective:1800px}
+.open .reading{overflow:auto}
+.reading article{margin:auto;display:grid;grid-template-columns:repeat(4,var(--fold));transform-origin:0 0;transform-style:preserve-3d;counter-reset:page}
+.open article{box-shadow:5px 12px 24px #120b0680}
+.reading section{position:relative;transform-style:preserve-3d;transform-origin:left center;padding:1.75em 1.38em 3.5em;background:linear-gradient(90deg,#0001,transparent 6%,transparent 92%,#fff8),#fff8e7;font-size:clamp(16px,1.22vw,21px);counter-increment:page}
+.reading section:nth-child(even){background:linear-gradient(90deg,#fff6,transparent 7%,transparent 90%,#0001),#f9f1dc}
+.reading section:after{content:'0' counter(page);position:absolute;bottom:1.2em;left:9%;right:9%;border-top:1px solid #aa9780;padding-top:.5em;text-align:right;font:bold .8em 'Courier New',monospace;color:var(--red)}
+.reading section>*{backface-visibility:hidden}
+.leaflet-cover{position:absolute;inset:0;width:100%;height:100%;transform:rotateY(180deg) translateZ(1px)}
+.open .leaflet-cover{display:none}
+.reading h1{font-size:2.12em;line-height:.98;color:var(--red);margin:0 0 .7em;letter-spacing:-.04em}
+.reading h2{font:bold 1em 'Courier New',monospace;color:var(--red);margin:0 0 .7em;letter-spacing:.06em;text-transform:uppercase}
+.reading p{font-size:1em;line-height:1.42;margin:0 0 1em;hyphens:auto}
+.reading .credits{line-height:1.8;font-weight:bold}
+#leaflet nav{display:none}
+@media(max-width:1099px){
+ #leaflet{--fold:min(90vw,440px)}
+ .reading{padding:72px calc((100vw - var(--fold))/2) 24px}
+ .open .reading{scroll-snap-type:x mandatory;scroll-padding-inline:calc((100vw - var(--fold))/2)}
+ .reading section{scroll-snap-align:start;font-size:clamp(16px,4.3vw,19px)}
+ #leaflet.open nav{position:absolute;top:10px;right:3vw;display:flex;align-items:center;background:var(--paper);border:2px solid;font:bold 14px 'Courier New',monospace}
+ #leaflet nav button{width:40px;height:40px;font-size:21px}
+ #leaflet nav button:disabled{opacity:.3}
+}

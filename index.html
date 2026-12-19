@@ -2,21 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Five Boroughs · Tabletop Treasure Hunts</title>
+<title>Into the Block</title>
+<script>
+if (/\/src\/(index\.html)?$/.test(location.pathname)) {
+  location.replace('../dist/index.html' + location.search + location.hash)
+}
+function reportStartupError(event) {
+  const loading = document.getElementById('loading')
+  if (!loading || loading.textContent !== 'INTO THE BLOCK') return
+  loading.textContent = event.target instanceof HTMLScriptElement
+    ? 'Could not load game.js. Open dist/index.html with game.js beside it.'
+    : 'Unable to start the desk. ' + (event.message || 'Please reload the page.')
+}
+window.addEventListener('error', reportStartupError, true)
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4e4e4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23cf382e' d='M30 0L37 23L60 30L37 37L30 60L23 37L0 30L23 23Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css">
-<script defer src="./game.js"></script>
 </head>
 <body>
-<main id="stage" aria-label="The Five Boroughs, a tabletop treasure hunt">
+<main id="stage" aria-label="Into the Block, a tabletop treasure hunt">
 <canvas id="world" aria-label="3D writing desk"></canvas>
 <div id="grain"></div>
 <nav id="targets" aria-label="Desk objects"></nav>
 <button id="back" hidden>Back to desk</button>
 <div id="panel"></div>
-<div id="loading">THE FIVE BOROUGHS</div>
+<div id="loading">INTO THE BLOCK</div>
+<aside id="leaflet" hidden aria-label="About Into the Block">
+ <div class="reading" tabindex="0">
+  <article>
+   <section>
+    <h1>INTO THE BLOCK</h1>
+    <h2>About</h2>
+    <p>Into the Block aims to help people walk out of their daily routine, dive into an unfamiliar neighborhood in New York City, observe the city from a different perspective, and notice the small, overlooked details that make each block unique. We want to lower the barrier to public play: instead of demanding a big time commitment or a grand landmark, we invite people to drop in, play a casual game, follow a curiosity-driven clue, and rediscover the city at their own pace.</p>
+   </section>
+   <section>
+    <h2>Rules</h2>
+    <p>Into the Block is a hybrid urban exploration system that combines communal tabletop games with a casual, long-term treasure hunt. It is designed for people who want to explore less-visited neighborhoods and hidden urban details without feeling pressured by time or unsolvable mysteries.</p>
+    <p>The system works in two layers. First, everyday tabletop games are placed in shared spaces across the city, such as community areas, cafés, and campus lounges, to create a low-pressure entry point. These games act as social anchors and clue sources.</p>
+   </section>
+   <section>
+    <p>Second, a flexible treasure hunt invites curious players to step outside and look closer at the streets around them. Instead of famous landmarks, the clues focus on anti-landmark details: anomalies, site-specific objects, architectural quirks, street patterns, old signs, manholes, and other small traces that are difficult to find online.</p>
+    <p>A digital prototype supports the journey. Users can view a map of communal game spaces, browse available clues, follow routes, and submit answers through a simple web interface.</p>
+   </section>
+   <section>
+    <p>A leaderboard adds a light competitive layer for those who enjoy instant feedback, while the overall experience remains casual and drop-in friendly—players can join for five minutes or follow clues for an afternoon, and leave at any time.</p>
+    <h2>Project Organizer</h2>
+    <p class="credits">Nefeli Hadjiyiannis<br>Mordred Huang<br>Taylor Urbshott<br>Zishun Wei</p>
+   </section>
+  </article>
+ </div>
+ <nav aria-label="Fold navigation"><button aria-label="Previous fold">←</button><output></output><button aria-label="Next fold">→</button></nav>
+</aside>
 </main>
+<script src="./game.js"></script>
+<script>window.removeEventListener('error', reportStartupError, true)</script>
 </body>
 </html>
